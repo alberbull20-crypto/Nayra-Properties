@@ -1,0 +1,77 @@
+/* =========================================================
+   NAYRA PROPERTIES - HOME PAGE HERO SLIDESHOW
+   (loaded after style.css, only on index.html)
+   ========================================================= */
+
+/* Every slide sits on top of the others; only the active one is visible.
+   The size and cropping of the pictures come from style.css. */
+.hero-visual .hero-slide {
+    opacity: 0;
+    transition: opacity 1s ease;
+}
+
+.hero-visual .hero-slide.is-active {
+    opacity: 1;
+}
+
+/* Dots and the pause button, bottom right of the photo */
+.hero-controls {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 8px 6px 12px;
+    background: var(--forest-deep);
+}
+
+.hero-dot {
+    position: relative;
+    width: 24px;
+    height: 24px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.hero-dot::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    transform: translate(-50%, -50%);
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.hero-dot:hover::before {
+    background: var(--gold-soft);
+}
+
+.hero-dot[aria-current="true"]::before {
+    background: var(--gold);
+}
+
+.hero-pause {
+    margin-left: 8px;
+    padding: 4px 8px;
+    background: none;
+    border: none;
+    border-left: 1px solid rgba(201, 168, 76, 0.6);
+    color: var(--gold);
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.hero-pause:hover {
+    color: var(--gold-soft);
+}

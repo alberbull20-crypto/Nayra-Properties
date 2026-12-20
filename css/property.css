@@ -1,0 +1,305 @@
+/* =========================================================
+   NAYRA PROPERTIES - PROPERTY DETAIL PAGE STYLES
+   (loaded after style.css, only on property.html)
+   ========================================================= */
+
+.property-detail {
+    padding: 36px 0 96px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 24px;
+    padding-bottom: 3px;
+    border-bottom: 2px solid var(--gold);
+    color: var(--forest);
+    font-weight: 600;
+    transition: color 0.2s;
+}
+
+.back-link:hover {
+    color: var(--gold-ink);
+}
+
+/* ---------- Photo gallery ---------- */
+.gallery {
+    margin-bottom: 56px;
+}
+
+.gallery-stage {
+    position: relative;
+    overflow: hidden;
+    background: var(--mist);
+}
+
+.gallery-stage img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+}
+
+/* The For sale / For rent tag sits at the top left in the gallery */
+.gallery-stage .badge {
+    top: 0;
+    bottom: auto;
+}
+
+.gallery-btn {
+    position: absolute;
+    top: 50%;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    transform: translateY(-50%);
+    background: rgba(14, 51, 18, 0.85);
+    border: none;
+    color: #fff;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.gallery-btn:hover {
+    background: var(--forest);
+}
+
+.gallery-btn svg {
+    width: 22px;
+    height: 22px;
+}
+
+.gallery-prev {
+    left: 0;
+}
+
+.gallery-next {
+    right: 0;
+}
+
+.gallery-counter {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    padding: 8px 16px;
+    background: var(--forest-deep);
+    color: var(--gold);
+    font-size: 0.9rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.gallery-thumbs {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+    overflow-x: auto;
+}
+
+.thumb {
+    flex: 0 0 120px;
+    padding: 0;
+    background: none;
+    border: 2px solid transparent;
+    cursor: pointer;
+    opacity: 0.65;
+    transition: opacity 0.2s, border-color 0.2s;
+}
+
+.thumb:hover {
+    opacity: 1;
+}
+
+.thumb[aria-current="true"] {
+    border-color: var(--gold);
+    opacity: 1;
+}
+
+.thumb img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+/* With only one photo, hide the arrows, counter and thumbnails */
+.gallery.is-single .gallery-btn,
+.gallery.is-single .gallery-counter,
+.gallery.is-single .gallery-thumbs {
+    display: none;
+}
+
+/* ---------- Details and rooms ---------- */
+.detail-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    gap: 72px;
+    align-items: start;
+}
+
+.detail-main h1 {
+    margin-bottom: 12px;
+    font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+    color: var(--forest);
+}
+
+.detail-main .property-price {
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+.detail-desc {
+    max-width: 620px;
+    margin: 20px 0 48px;
+    color: var(--stone);
+    font-size: 1.08rem;
+}
+
+.rooms-title {
+    margin-bottom: 20px;
+    font-size: 1.9rem;
+    color: var(--forest);
+}
+
+.rooms-list {
+    border-top: 1px solid var(--line);
+}
+
+.room-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 40px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.room-name {
+    color: var(--gold-ink);
+    font-weight: 600;
+}
+
+.room-row h3 {
+    margin-bottom: 8px;
+    font-size: 1.6rem;
+    color: var(--forest);
+}
+
+.room-row p:not(.room-name) {
+    max-width: 520px;
+    margin-bottom: 14px;
+    color: var(--stone);
+}
+
+.room-row .property-specs {
+    margin-bottom: 0;
+}
+
+/* ---------- Enquiry card ---------- */
+.enquiry-card {
+    position: sticky;
+    top: 96px;
+    padding: 32px;
+    background: var(--mist);
+    border-top: 3px solid var(--gold);
+}
+
+.enquiry-card h2 {
+    margin-bottom: 8px;
+    font-size: 1.7rem;
+    color: var(--forest);
+}
+
+.enquiry-card > p {
+    margin-bottom: 22px;
+    color: var(--stone);
+}
+
+.enquiry-card .btn {
+    display: block;
+    width: 100%;
+    margin-bottom: 12px;
+    text-align: center;
+}
+
+/* Outlined button for light backgrounds */
+.btn-line {
+    border-color: var(--forest);
+    color: var(--forest);
+}
+
+.btn-line:hover {
+    background: var(--forest);
+    color: #fff;
+}
+
+.enquiry-phones {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-weight: 600;
+}
+
+.enquiry-phones a {
+    display: block;
+    transition: color 0.2s;
+}
+
+.enquiry-phones a:hover {
+    color: var(--gold-ink);
+}
+
+/* ---------- Property not found ---------- */
+.property-missing {
+    max-width: 520px;
+    padding: 48px 0;
+}
+
+.property-missing h1 {
+    margin-bottom: 12px;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: var(--forest);
+}
+
+.property-missing p {
+    margin-bottom: 24px;
+    color: var(--stone);
+}
+
+/* ---------- Phones and tablets ---------- */
+@media (max-width: 960px) {
+
+    .property-detail {
+        padding: 24px 0 72px;
+    }
+
+    .gallery {
+        margin-bottom: 40px;
+    }
+
+    .gallery-stage img {
+        aspect-ratio: 4 / 3;
+    }
+
+    .detail-grid {
+        grid-template-columns: 1fr;
+        gap: 48px;
+    }
+
+    .enquiry-card {
+        position: static;
+    }
+
+    .room-row {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 560px) {
+
+    .thumb {
+        flex-basis: 88px;
+    }
+
+    .enquiry-card {
+        padding: 24px;
+    }
+}
